@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fruver Manager - Caja</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="ventas.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- (Opcional) Prevenir FOUC con Poppins ya que viene en tu CSS -->
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <i class="fas fa-apple-alt"></i>
+      <h2>Fruver Manager</h2>
+    </div>
+    <ul class="menu">
+      <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+      <li><a href="productos.html"><i class="fas fa-box"></i> Productos</a></li>
+      <li class="active"><a href="ventas.html"><i class="fas fa-shopping-cart"></i> Ventas</a></li>
+      <li class="logout"><a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <!-- Header -->
+    <header>
+      <div class="header-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <i class="fas fa-bars"></i>
+        </button>
+        <h1>Caja</h1>
+      </div>
+      <div class="header-right">
+        <div class="date-time">
+          <i class="fas fa-calendar"></i>
+          <span id="currentDateTime"></span>
+        </div>
+        <div class="user-info">
+          <i class="fas fa-user-circle"></i>
+          <span>Cajero: Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- POS -->
+    <section class="pos-container" aria-label="Punto de Venta">
+      <!-- Panel Productos -->
+      <section class="products-panel" aria-label="Productos">
+        <div class="search-products">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input type="text" id="searchProducts" placeholder="Buscar productos..." aria-label="Buscar productos"/>
+        </div>
+
+        <div class="categories-filter" role="tablist" aria-label="Categorías">
+          <button class="category-btn active" data-category="all" role="tab">
+            <i class="fas fa-th"></i> Todos
+          </button>
+          <button class="category-btn" data-category="frutas" role="tab">
+            <i class="fas fa-apple-alt"></i> Frutas
+          </button>
+          <button class="category-btn" data-category="verduras" role="tab">
+            <i class="fas fa-leaf"></i> Verduras
+          </button>
+          <button class="category-btn" data-category="tuberculos" role="tab">
+            <i class="fas fa-seedling"></i> Tubérculos
+          </button>
+        </div>
+
+        <div class="products-grid" id="productsGrid" aria-live="polite">
+          <!-- Tarjetas de producto generadas dinámicamente -->
+        </div>
+      </section>
+
+      <!-- Panel Carrito -->
+      <aside class="cart-panel" aria-label="Carrito">
+        <div class="cart-header">
+          <h2><i class="fas fa-shopping-cart"></i> Carrito</h2>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <div class="cart-items" id="cartItems" aria-live="polite">
+          <div class="empty-cart">
+            <i class="fas fa-shopping-basket"></i>
+            <p>El carrito está vacío</p>
+            <small>Agrega productos para comenzar la venta</small>
+          </div>
+        </div>
+
+        <div class="cart-footer">
+          <!-- Totales -->
+          <div class="totals-section">
+            <div class="total-row">
+              <span>Subtotal:</span>
+              <span id="subtotal">$0</span>
+            </div>
+            <div class="total-row discount">
+              <span>
+                <i class="fas fa-tag"></i> Descuento:
+                <input type="number" id="discountInput" placeholder="0" min="0" max="100" step="1" aria-label="Descuento en porcentaje"/>%
+              </span>
+              <span id="discountAmount">-$0</span>
+            </div>
+            <div class="total-row tax">
+              <span><i class="fas fa-receipt"></i> IVA (19%):</span>
+              <span id="tax">$0</span>
+            </div>
+            <div class="total-row grand-total">
+              <span>TOTAL:</span>
+              <span id="grandTotal">$0</span>
+            </div>
+          </div>
+
+          <!-- Métodos de pago -->
+          <div class="payment-section">
+            <label>Método de Pago:</label>
+            <div class="payment-methods" id="paymentMethods">
+              <button class="payment-btn active" data-method="efectivo">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Efectivo</span>
+              </button>
+              <button class="payment-btn" data-method="tarjeta">
+                <i class="fas fa-credit-card"></i>
+                <span>Tarjeta</span>
+              </button>
+              <button class="payment-btn" data-method="transferencia">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Transferencia</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="action-buttons">
+            <button class="btn-clear" id="clearCart">
+              <i class="fas fa-trash"></i> Limpiar
+            </button>
+            <button class="btn-checkout" id="processCart">
+              <i class="fas fa-check"></i> Procesar Venta
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- Modal: Recibo -->
+  <div class="modal" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-content receipt-content">
+      <div class="modal-header">
+        <h2 id="receiptTitle">Venta Completada</h2>
+        <button class="close-modal" id="closeReceipt" aria-label="Cerrar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="receipt" id="receiptContent">
+        <!-- Recibo generado dinámicamente -->
+        <!-- Estructura sugerida por tu CSS:
+          .receipt-header (.receipt-logo, .receipt-title, .receipt-subtitle)
+          .receipt-info
+          .receipt-items (.receipt-item ...)
+          .receipt-totals (.receipt-total-row ...)
+          .receipt-footer
+        -->
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-print" id="printReceipt">
+          <i class="fas fa-print"></i> Imprimir
+        </button>
+        <button class="btn-download" id="downloadReceipt">
+          <i class="fas fa-download"></i> Descargar PDF
+        </button>
+        <button class="btn-new-sale" id="newSale">
+          <i class="fas fa-plus"></i> Nueva Venta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Pago en efectivo -->
+  <div class="modal" id="cashModal" role="dialog" aria-modal="true" aria-labelledby="cashTitle">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <h2 id="cashTitle">Pago en Efectivo</h2>
+        <button class="close-modal" id="closeCash" aria-label="Cerrar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="cash-payment">
+        <div class="payment-info">
+          <div class="info-row">
+            <span>Total a Pagar:</span>
+            <span class="amount" id="totalToPay">$0</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="receivedAmount">
+            <i class="fas fa-money-bill-wave"></i> Cantidad Recibida:
+          </label>
+          <input type="number" id="receivedAmount" placeholder="0" min="0" step="100"/>
+        </div>
+
+        <div class="change-info" id="changeInfo" style="display: none;">
+          <div class="info-row change">
+            <span>Cambio:</span>
+            <span class="amount" id="changeAmount">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn-cancel" id="cancelCash">Cancelar</button>
+        <button class="btn-confirm" id="confirmCash">
+          <i class="fas fa-check"></i> Confirmar Pago
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast (opcional, tu CSS lo soporta) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (cargar una sola vez) -->
+  <script type="module" src="./init-firebase.js"></script>
+  <script type="module" src="./auth-check.js"></script>
+  <script type="module" src="./ventas.js"></script>
+
+  <!-- Boot pequeño para menú y auth -->
+  <script type="module">
+    import { checkAuth, logout } from './auth-check.js';
+
+    // Solo admin puede acceder a Caja/POS
+    checkAuth(['admin']).catch(() => {});
+
+    // Toggle sidebar en móvil
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    menuToggle?.addEventListener('click', () => {
+      sidebar?.classList.toggle('active');
+    });
+
+    // Cerrar sesión
+    const logoutLink = document.getElementById('logoutLink');
+    logoutLink?.addEventListener('click', (e) => {
+      e.preventDefault();
+      logout();
+    });
+  </script>
+</body>
+</html>

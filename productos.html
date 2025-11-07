@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruver Manager - Gestión de Productos</title>
+    <link rel="stylesheet" href="productos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-apple-alt"></i>
+            <h2>Fruver Manager</h2>
+        </div>
+        <ul class="menu">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li class="active"><a href="productos.html"><i class="fas fa-box"></i> Productos</a></li>
+            <li><a href="ventas.html"><i class="fas fa-shopping-cart"></i> Ventas</a></li>
+            <li><a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1>Gestión de Productos</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar productos..." id="searchInput">
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #9D50BB, #6E48AA);">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 id="totalProductos">0</h3>
+                    <p>Total Productos</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #45a049);">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 id="enStock">0</h3>
+                    <p>En Stock</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #FF6B6B, #EE5A52);">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 id="bajoStock">0</h3>
+                    <p>Stock Bajo</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4ECDC4, #44A08D);">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-details">
+                    <h3 id="valorTotal">$0</h3>
+                    <p>Valor Total</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div class="products-section">
+            <div class="section-header">
+                <h2>Listado de Productos</h2>
+                <div class="actions">
+                    <button class="btn-add" id="addProductBtn">
+                        <i class="fas fa-plus"></i> Agregar Producto
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filters Panel -->
+            <div class="filters-panel">
+                <select id="categoryFilter">
+                    <option value="">Todas las categorías</option>
+                    <option value="Frutas">Frutas</option>
+                    <option value="Verduras">Verduras</option>
+                    <option value="Legumbres">Legumbres</option>
+                    <option value="Otros">Otros</option>
+                </select>
+                <select id="stockFilter">
+                    <option value="">Todos los stocks</option>
+                    <option value="alto">Stock Alto (>50)</option>
+                    <option value="medio">Stock Medio (10-50)</option>
+                    <option value="bajo">Stock Bajo (<10)</option>
+                </select>
+                <button class="btn-reset" id="resetFilters">
+                    <i class="fas fa-redo"></i> Limpiar
+                </button>
+            </div>
+            
+            <!-- Products Container (Cards) -->
+            <div id="productsContainer" class="products-container">
+                <!-- Products will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Producto -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Agregar Producto</h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="nombreProducto">
+                        <i class="fas fa-tag"></i> Nombre del Producto
+                    </label>
+                    <input type="text" id="nombreProducto" required placeholder="Ej: Manzana Roja">
+                </div>
+
+                <div class="form-group">
+                    <label for="categoriaProducto">
+                        <i class="fas fa-list"></i> Categoría
+                    </label>
+                    <select id="categoriaProducto" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="Frutas">Frutas</option>
+                        <option value="Verduras">Verduras</option>
+                        <option value="Legumbres">Legumbres</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="precioProducto">
+                            <i class="fas fa-dollar-sign"></i> Precio (COP)
+                        </label>
+                        <input type="number" id="precioProducto" required step="100" min="0" placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="stockProducto">
+                            <i class="fas fa-boxes"></i> Stock
+                        </label>
+                        <input type="number" id="stockProducto" required min="0" placeholder="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="unidadProducto">
+                            <i class="fas fa-balance-scale"></i> Unidad
+                        </label>
+                        <select id="unidadProducto" required>
+                            <option value="kg">Kilogramos</option>
+                            <option value="unidad">Unidades</option>
+                            <option value="lb">Libras</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcionProducto">
+                        <i class="fas fa-align-left"></i> Descripción (Opcional)
+                    </label>
+                    <textarea id="descripcionProducto" rows="3" placeholder="Descripción adicional del producto"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> Guardar Producto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación para Eliminar -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content small">
+            <div class="modal-header delete">
+                <h2>Confirmar Eliminación</h2>
+            </div>
+            <div class="modal-body">
+                <i class="fas fa-exclamation-circle warning-icon"></i>
+                <p>¿Estás seguro de que deseas eliminar este producto?</p>
+                <p class="warning-text">Esta acción no se puede deshacer.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelDelete">Cancelar</button>
+                <button class="btn-delete" id="confirmDelete">
+                    <i class="fas fa-trash"></i> Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./init-firebase.js"></script>
+    <script type="module" src="./auth-check.js"></script>
+    <script type="module" src="./productos.js"></script>
+    <script type="module">
+        import { checkAuth, logout } from './auth-check.js';
+        checkAuth(['admin']).catch(() => {});
+        document.querySelectorAll('.logout').forEach(el => el.addEventListener('click', (e) => { 
+            e.preventDefault(); 
+            logout(); 
+        }));
+    </script>
+</body>
+</html>

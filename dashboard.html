@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruver Manager - Dashboard Principal</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-apple-alt"></i>
+            <h2>Fruver Manager</h2>
+        </div>
+        <ul class="menu">
+            <li class="active"><a href="dashboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="productos.html"><i class="fas fa-box"></i> Productos</a></li>
+            <li><a href="ventas.html"><i class="fas fa-shopping-cart"></i> Ventas</a></li>
+            <li><a href="login.html" class="logout"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="welcome-message">
+                    <h1>¡Bienvenido de nuevo! 👋</h1>
+                    <p id="currentDate"></p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Administrador</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Quick Stats Cards -->
+        <div class="quick-stats">
+            <div class="stat-card purple">
+                <div class="stat-icon">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Inventario</p>
+                    <h3 class="stat-value" id="inventarioTotal">150</h3>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +5.2%
+                        </span>
+                        <span class="stat-text">productos activos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Ventas del Día</p>
+                    <h3 class="stat-value" id="ventasDia">$350,000</h3>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +12.5%
+                        </span>
+                        <span class="stat-text">vs ayer</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <p class="stat-label">Ganancia del Mes</p>
+                    <h3 class="stat-value" id="gananciaMes">$2.8M</h3>
+                    <div class="stat-footer">
+                        <span class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i> +18.7%
+                        </span>
+                        <span class="stat-text">vs mes anterior</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Productos Más Vendidos -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-trophy"></i> Productos Más Vendidos</h2>
+                    <button class="btn-view-all">Ver todos <i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="card-body">
+                    <div class="product-list">
+                        <div class="product-item">
+                            <div class="product-rank gold">1</div>
+                            <div class="product-icon">🍎</div>
+                            <div class="product-info">
+                                <h4>Manzanas</h4>
+                                <p>120 unidades vendidas</p>
+                            </div>
+                            <div class="product-value">$420,000</div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-rank silver">2</div>
+                            <div class="product-icon">🍌</div>
+                            <div class="product-info">
+                                <h4>Plátanos</h4>
+                                <p>95 unidades vendidas</p>
+                            </div>
+                            <div class="product-value">$142,500</div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-rank bronze">3</div>
+                            <div class="product-icon">🍅</div>
+                            <div class="product-info">
+                                <h4>Tomates</h4>
+                                <p>80 unidades vendidas</p>
+                            </div>
+                            <div class="product-value">$224,000</div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-rank">4</div>
+                            <div class="product-icon">🍊</div>
+                            <div class="product-info">
+                                <h4>Naranjas</h4>
+                                <p>65 unidades vendidas</p>
+                            </div>
+                            <div class="product-value">$195,000</div>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-rank">5</div>
+                            <div class="product-icon">🥕</div>
+                            <div class="product-info">
+                                <h4>Zanahorias</h4>
+                                <p>52 unidades vendidas</p>
+                            </div>
+                            <div class="product-value">$130,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alertas de Stock Bajo -->
+            <div class="dashboard-card alert-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Alertas de Stock Bajo</h2>
+                    <span class="alert-count">2 alertas</span>
+                </div>
+                <div class="card-body">
+                    <div class="alert-list">
+                        <div class="alert-item critical">
+                            <div class="alert-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Limones</h4>
+                                <p>Stock crítico: <strong>5 unidades</strong></p>
+                                <span class="alert-tag">Reabastecer urgente</span>
+                            </div>
+                            <button class="btn-restock">
+                                <i class="fas fa-plus"></i> Reabastecer
+                            </button>
+                        </div>
+                        <div class="alert-item warning">
+                            <div class="alert-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Cebolla</h4>
+                                <p>Stock bajo: <strong>3 kg</strong></p>
+                                <span class="alert-tag">Requiere atención</span>
+                            </div>
+                            <button class="btn-restock">
+                                <i class="fas fa-plus"></i> Reabastecer
+                            </button>
+                        </div>
+                        <div class="alert-item info">
+                            <div class="alert-icon">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Productos próximos a vencer</h4>
+                                <p><strong>3 productos</strong> vencen en 5 días</p>
+                            </div>
+                            <button class="btn-view-details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfico de Ventas -->
+            <div class="dashboard-card chart-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-area"></i> Tendencia de Ventas</h2>
+                    <select class="chart-period" id="chartPeriod">
+                        <option value="7">Últimos 7 días</option>
+                        <option value="30" selected>Últimos 30 días</option>
+                        <option value="90">Últimos 3 meses</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <canvas id="ventasChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Actividad Reciente -->
+            <div class="dashboard-card activity-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-history"></i> Actividad Reciente</h2>
+                    <button class="btn-refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-icon sale">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Nueva venta registrada</h4>
+                                <p>Cliente: María López - Total: $45,000</p>
+                                <span class="timeline-time">Hace 15 min</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon product">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Producto agregado</h4>
+                                <p>Aguacate Hass - 50 unidades</p>
+                                <span class="timeline-time">Hace 1 hora</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon customer">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Nuevo cliente registrado</h4>
+                                <p>Carlos Ramírez - Cliente frecuente</p>
+                                <span class="timeline-time">Hace 2 horas</span>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-icon alert">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="timeline-content">
+                                <h4>Alerta de stock bajo</h4>
+                                <p>Limones - 5 unidades restantes</p>
+                                <span class="timeline-time">Hace 3 horas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorías de Productos -->
+            <div class="dashboard-card categories-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-th-large"></i> Distribución por Categoría</h2>
+                </div>
+                <div class="card-body">
+                    <canvas id="categoriasChart"></canvas>
+                    <div class="categories-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #9D50BB;"></span>
+                            <span>Frutas (35%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4CAF50;"></span>
+                            <span>Verduras (28%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FFA726;"></span>
+                            <span>Tubérculos (20%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4ECDC4;"></span>
+                            <span>Hierbas (12%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FF6B6B;"></span>
+                            <span>Otros (5%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h3>Notificaciones</h3>
+            <button class="btn-close-notifications" id="closeNotifications">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="notification-body">
+            <div class="notification-item unread">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="notification-content">
+                    <p>Stock crítico: Limones (5 und.)</p>
+                    <span>Hace 10 min</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="notification-content">
+                    <p>Nueva venta: $45,000 - María López</p>
+                    <span>Hace 15 min</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <i class="fas fa-clock"></i>
+                <div class="notification-content">
+                    <p>3 productos próximos a vencer</p>
+                    <span>Hace 2 horas</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./init-firebase.js"></script>
+    <script type="module" src="./auth-check.js"></script>
+    <script type="module" src="./dashboard.js"></script>
+    <script type="module">
+        import { checkAuth, logout } from './auth-check.js';
+        checkAuth(['admin']).catch(() => {});
+        document.querySelectorAll('.logout').forEach(el => el.addEventListener('click', (e) => { 
+            e.preventDefault(); 
+            logout(); 
+        }));
+    </script>
+</body>
+</html>

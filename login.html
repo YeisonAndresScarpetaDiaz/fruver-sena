@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruver Manager - Login</title>
+    <link rel="stylesheet" href="Login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="module" src="login.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="forms-container">
+            <div class="signin-signup">
+                <!-- Formulario de Login -->
+                <form action="#" class="sign-in-form">
+                    <div class="logo-container">
+                        <i class="fas fa-apple-alt"></i>
+                        <h2 class="title">Fruver La Gravilla</h2>
+                    </div>
+                    <p class="subtitle">Gestión Profesional de Frutas y Verduras</p>
+                    
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Usuario" required>
+                    </div>
+                    
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Contraseña" id="password" required>
+                    </div>
+
+                    <div class="user-role">
+                        <label>
+                            <input type="radio" name="role" value="admin" checked>
+                            <span><i class="fas fa-user-shield"></i> Administrador</span>
+                        </label>
+                    </div>
+
+                    <div class="options-row">
+                        <label class="remember-me">
+                            <input type="checkbox">
+                            <span>Recordarme</span>
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" class="btn solid">Iniciar Sesión</button>
+                </form>
+
+                <!-- Formulario de Registro -->
+                <form action="#" class="sign-up-form">
+                    <div class="logo-container">
+                        <i class="fas fa-apple-alt"></i>
+                        <h2 class="title">Crear Cuenta</h2>
+                    </div>
+                    <p class="subtitle">Registro de Administrador</p>
+
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Nombre completo" required>
+                    </div>
+
+                    <div class="input-field">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" placeholder="Correo electrónico" required>
+                    </div>
+
+                    <div class="input-field">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" placeholder="Teléfono" required>
+                    </div>
+                    
+                    <div class="input-field">
+                        <i class="fas fa-user"></i>
+                        <input type="text" placeholder="Usuario" required>
+                    </div>
+                    
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Contraseña" required>
+                    </div>
+
+                    <div class="input-field">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" placeholder="Confirmar contraseña" required>
+                    </div>
+
+                    <!-- Campo oculto para el rol -->
+                    <input type="hidden" name="signup-role" value="admin">
+
+                    <button type="submit" class="btn">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panels-container">
+            <div class="panel left-panel">
+                <div class="content">
+                    <h3>¿Nuevo aquí?</h3>
+                    <p>Regístrate y comienza a gestionar tu inventario de frutas y verduras de manera profesional</p>
+                    <button class="btn transparent" id="sign-up-btn">Registrarse</button>
+                </div>
+                <!-- Coloca aquí un PNG con fondo transparente, por ejemplo: assets/fruver-logo.png -->
+                
+            </div>
+
+            <div class="panel right-panel">
+                <div class="content">
+                    <h3>¿Ya tienes cuenta?</h3>
+                    <p>Inicia sesión para acceder a todas las funcionalidades del sistema de gestión</p>
+                    <button class="btn transparent" id="sign-in-btn">Iniciar Sesión</button>
+                </div>
+                <!-- Coloca aquí un PNG con fondo transparente, por ejemplo: assets/registro.png -->
+               
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./init-firebase.js"></script>
+    <script type="module" src="./auth-check.js"></script>
+    <script type="module" src="./login.js"></script>
+    <!-- Contenedor para mensajes (toasts) -->
+    <div id="toastContainer" class="toast-container" aria-hidden="true"></div>
+
+</body>
+</html>
